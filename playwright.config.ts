@@ -45,8 +45,18 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: '**/*.setup.ts',
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+    },
+    {
       name: 'Google Chrome',
-       use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      testMatch: '**/*.spec.ts',
+      dependencies: ['setup'],
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' ,
+         permissions: ['clipboard-read', 'clipboard-write'],
+      },
+     
     },
   ],
 

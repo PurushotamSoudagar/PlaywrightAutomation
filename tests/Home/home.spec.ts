@@ -1,10 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("Home Page test", () => {
+test.describe("Home Page with no authentication", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("https://practicesoftwaretesting.com/");
   });
 
+  test("visual test", async({ page } ) => {
+await expect(page).toHaveScreenshot("Homepage-no-auth.png", {
+
+});
+  });
   test("Check Sign in", async ({ page }) => {
     await page.goto("https://practicesoftwaretesting.com/");
     //Ensure Sign In button is visible
@@ -37,6 +42,28 @@ test.describe("Home Page test", () => {
   });
 });
 
+test.describe("Home Pagecustomer01 auth", () => {
+  test.use({ storageState: ".auth/customer01.json" });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto("https://practicesoftwaretesting.com/");
+  });
+
+  test("visual test with authorized", async ({ page }) => {
+await expect(page).toHaveScreenshot("Homepage-customer01-auth.png",{
+  mask: [page.getByTitle("Practice Software Testing - Toolshop")],
+});
+
+ });
+
+  test("Check Sign in with customer01 auth", async ({ page }) => {
+    await expect(page.getByTestId("nav-sign-in")).not.toBeVisible();
+    console.log("✔ Success: Sign in with customer01 auth test passed successfully :)");
+
+    await expect(page.getByTestId("nav-menu")).toHaveText("Jane Doe");
+    console.log("✔ Success: Nav menu with customer01 Jane Doe validated :)");
+  });
+});
 test.afterEach("close Browser", async ({ page }, testInfo) => {
   if (testInfo.status !== testInfo.expectedStatus) {
     // Test has failed, take a screenshot
