@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { LoginPage } from "../../pages/login/loginPage";
   const green = "\x1b[32m";
-test("logintest", async ({ page }) => {
+test("logintest without Page object", async ({ page }) => {
   await page.goto("https://practicesoftwaretesting.com/");
   await page.locator('[data-test="nav-sign-in"]').click();
   await page
@@ -32,4 +33,12 @@ test("login with invalid credentials", async({ page })=>{
     await page.locator('[data-test="login-submit"]').click();
     await expect(page.locator('[data-test="login-error"]')).toContainText("Invalid email or password");
     console.log(`${green}✔ Success: Login with invalid credentials test passed successfully :)`);
+});
+
+//Login test using the Page Object Model (POM) approach
+test("Login with Page object", async( {page} ) => {
+const loginPage = new LoginPage(page);
+await loginPage.goto();
+await loginPage.login("customer@practicesoftwaretesting.com", "welcome01");
+await expect(page.locator('[data-test="nav-menu"]')).toContainText("Jane Doe");
 });
